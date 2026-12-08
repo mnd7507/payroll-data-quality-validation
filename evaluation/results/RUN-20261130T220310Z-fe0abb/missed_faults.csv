@@ -1,0 +1,6 @@
+issue_id,employee_id,dimension,rule_id,expected_classification,scope,description
+X046,EMP1070,Accuracy,OUT-OF-SCOPE-IMPLAUSIBLE-HOURS,rule violation,out_of_scope,"Implausibly high hours, internally consistent in both periods (no hours-plausibility check)."
+X047,EMP1124,Consistency,OUT-OF-SCOPE-DEDUCTION-RATE,rule violation,out_of_scope,Deductions are 80% of gross; net is consistent with them (no deduction-rate check).
+X048,EMP1075,Accuracy,OUT-OF-SCOPE-SALARY-OUTLIER,rule violation,out_of_scope,"Salary about 5x peers, unchanged between periods."
+X049,EMP1046,Consistency,OUT-OF-SCOPE-CONFLICTING-PAY-BASIS,rule violation,out_of_scope,Hourly employee row also carries a salary amount (no pay-basis conflict check).
+X050,EMP1150,Reference integrity,OUT-OF-SCOPE-LIKELY-DUPLICATE-PERSON,rule violation,out_of_scope,Same person under two IDs (identical jurisdiction and pay); no cross-ID matching.

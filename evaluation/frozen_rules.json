@@ -1,0 +1,32 @@
+{
+  "config": {
+    "allowed_pay_basis": [
+      "hourly",
+      "salary"
+    ],
+    "allowed_statuses": [
+      "Active",
+      "On Leave",
+      "Terminated"
+    ],
+    "expected_paid_statuses": [
+      "Active"
+    ],
+    "overtime_multiplier": 1.5,
+    "period_change_threshold": 0.2,
+    "rounding_tolerance": 0.01
+  },
+  "engine_version": "0.1.0",
+  "file_sha256": {
+    "docs/check_catalog.csv": "135280388477238e2bb422a9ce38909db9f447a803a971d65818ff8a0e098ff4",
+    "src/payroll_validator/check_catalog.py": "3eadc2a8cf0901563c20c7ab449e411607bc97d0bad260ca56be96e1ad7d4eda",
+    "src/payroll_validator/checks.py": "15a867df964a6e3d1120c5ef06a07c935e29bb438896e1042f983052168e6158",
+    "src/payroll_validator/config.py": "c08f610e53659f1bb44458ec07b3dfb24990a8ceab28776d989a52e7174b84ee",
+    "src/payroll_validator/context.py": "8b9224f2b5780945bf28157d714d30fe94a6b7648e27a43656f7d67f4d5bffe5",
+    "src/payroll_validator/engine.py": "64eaa90c7170990636f0b4a2788f42b6e3451a2438b6d5b6817251e22c5d0477",
+    "src/payroll_validator/loader.py": "fca871826903d81f36b4ea9f4f367d3e4b2f339104a9cfb775758b57a8b897f2",
+    "src/payroll_validator/models.py": "14777f2ce8c5988d0540da45fca4f8c26a73e9a65a71e228f7be190f23cdc419"
+  },
+  "frozen_at_utc": "2026-11-30T22:00:03+00:00",
+  "statement": "Rules and thresholds frozen before the evaluation dataset was run. No check, threshold or tolerance is changed after this point to improve evaluation scores."
+}

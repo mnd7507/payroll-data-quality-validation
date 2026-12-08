@@ -1,0 +1,33 @@
+{
+  "config": {
+    "allowed_pay_basis": [
+      "hourly",
+      "salary"
+    ],
+    "allowed_statuses": [
+      "Active",
+      "On Leave",
+      "Terminated"
+    ],
+    "expected_paid_statuses": [
+      "Active"
+    ],
+    "overtime_multiplier": 1.5,
+    "period_change_threshold": 0.2,
+    "rounding_tolerance": 0.01
+  },
+  "engine_version": "0.1.1",
+  "file_sha256": {
+    "docs/check_catalog.csv": "f7fdcc34c8982492598998405d5a7efbac42ae7dbbf58306c45cbb56c3394bd7",
+    "src/payroll_validator/check_catalog.py": "2ce843565c9ff9c33dd29bf40f1663ff9c95136de33196de8d4ac73e0db9eaf3",
+    "src/payroll_validator/checks.py": "502ca10f2fd61181fb21fe868c389426ad65fc2677a607156b480668151ed3ee",
+    "src/payroll_validator/config.py": "c08f610e53659f1bb44458ec07b3dfb24990a8ceab28776d989a52e7174b84ee",
+    "src/payroll_validator/context.py": "8bfa944c7e239f137f56fee6e9ad430ce7e06ff0378f47b74799956c13c98517",
+    "src/payroll_validator/engine.py": "64eaa90c7170990636f0b4a2788f42b6e3451a2438b6d5b6817251e22c5d0477",
+    "src/payroll_validator/loader.py": "dbf8fb46f7903d5c2504f4d06aa56c368e202103cdc2e5879b70edff5d4bc2f2",
+    "src/payroll_validator/models.py": "14777f2ce8c5988d0540da45fca4f8c26a73e9a65a71e228f7be190f23cdc419"
+  },
+  "frozen_at_utc": "2026-12-02T19:46:00+00:00",
+  "statement": "Rules and thresholds frozen after the sponsor-review fixes (blank payroll employee ID check, exact decimal comparison of the rounding tolerance) and before the v0.1.1 evaluation runs. eval_set_v1 had already been used to evaluate v0.1.0 and to find these defects, so any run on it is a rerun on already seen data. No check, threshold or tolerance is changed after this point to improve evaluation scores.",
+  "supersedes": "0.1.0"
+}

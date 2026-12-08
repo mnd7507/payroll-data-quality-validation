@@ -1,0 +1,8 @@
+dimension,true_positives,findings,faults,false_positives,missed,precision,recall
+Accuracy,7,7,9,0,2,1.0,0.7778
+Completeness,7,7,7,0,0,1.0,1.0
+Comprehensiveness,4,7,4,3,0,0.5714,1.0
+Consistency,11,16,13,5,2,0.6875,0.8462
+Effective date applicability,5,7,5,2,0,0.7143,1.0
+Frequency,5,5,5,0,0,1.0,1.0
+Reference integrity,6,6,7,0,1,1.0,0.8571

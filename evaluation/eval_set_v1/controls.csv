@@ -1,0 +1,22 @@
+control_id,employee_id,kind,description
+C001,EMP1049,legitimate_new_hire,"Active, paid in period 2 only (new hire). Valid."
+C002,EMP1055,legitimate_new_hire,"Active, paid in period 2 only (new hire). Valid."
+C003,EMP1126,legitimate_new_hire,"Active, paid in period 2 only (new hire). Valid."
+C004,EMP1063,legitimate_on_leave,"On Leave, no payroll rows. Not expected to be paid."
+C005,EMP1069,legitimate_on_leave,"On Leave, no payroll rows. Not expected to be paid."
+C006,EMP1119,legitimate_on_leave,"On Leave, no payroll rows. Not expected to be paid."
+C007,EMP1008,legitimate_terminated,"Terminated, paid in period 1 only. Valid."
+C008,EMP1027,legitimate_terminated,"Terminated, paid in period 1 only. Valid."
+C009,EMP1078,legitimate_terminated,"Terminated, no payroll rows. Valid."
+C010,EMP1117,legitimate_terminated,"Terminated, no payroll rows. Valid."
+C011,EMP1015,borderline_valid,Gross 0.01 above formula (within the 0.01 rounding tolerance).
+C012,EMP1061,borderline_valid,Net 0.01 below gross minus deductions (within tolerance).
+C013,EMP1085,borderline_valid,Gross up about 19% vs prior period (threshold 20%).
+C014,EMP1118,borderline_valid,Gross down about 19% vs prior period.
+C015,EMP1064,borderline_valid,Rate exactly equals Avalon minimum wage.
+C016,EMP1098,borderline_valid,Rate exactly equals Cascadia minimum wage.
+C017,EMP1082,borderline_valid,Overtime hours with correct 1.5x pay.
+C018,EMP1137,borderline_valid,Overtime hours with correct 1.5x pay.
+C019,EMP1042,unusual_valid,Legitimate 25% raise: unusual but valid; an alert is by design.
+C020,EMP1043,unusual_valid,Legitimate one-time bonus (+45%): unusual but valid.
+C021,EMP1006,unusual_valid,Hours down 30% for approved leave: unusual but valid.

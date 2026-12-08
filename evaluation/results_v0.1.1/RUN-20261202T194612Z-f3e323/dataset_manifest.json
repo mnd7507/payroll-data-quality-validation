@@ -1,0 +1,16 @@
+{
+  "controls": 21,
+  "employees": 150,
+  "faults": 50,
+  "faults_in_scope": 45,
+  "faults_out_of_scope": 5,
+  "seed": 20261130,
+  "sha256": {
+    "answer_key.csv": "77ba80a8bf4987179520a38592fa51951723f002ac1b5b4edf98faad4e0a3ee1",
+    "controls.csv": "b9189d11e20e2532c6ae6fd0b3a5da835562ad8e25ddea5d3d14f7d8ce8318c9",
+    "inputs/employee_master.csv": "525ab8ffee228408a137f3c7b09c2aeaad9f2daa0a76ce538f748a7712fe3308",
+    "inputs/payroll_2026-10-01_to_2026-10-15.csv": "ae7688c5288e9d1f95853c6aa6b00fbc3f34ef6215be839668d0c2c862db34a6",
+    "inputs/payroll_2026-10-16_to_2026-10-31.csv": "e74977f6a86fd42a80198d8f10a8f7db4b876d717f4c6e0b4aa74c6f734276f6",
+    "inputs/rule_catalog.csv": "fc86409c135124844d10b3aed28a12cce33dc705ee2bcf066b1d55aea5e76d2a"
+  }
+}

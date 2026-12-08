@@ -1,0 +1,5 @@
+{
+  "rounding_tolerance": 0.01,
+  "period_change_threshold": 0.20,
+  "overtime_multiplier": 1.5
+}

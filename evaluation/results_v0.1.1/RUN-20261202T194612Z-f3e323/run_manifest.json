@@ -1,0 +1,82 @@
+{
+  "run_id": "RUN-20261202T194612Z-f3e323",
+  "engine_version": "0.1.1",
+  "python_version": "3.13.18",
+  "started_at": "2026-12-02T19:46:12.828963+00:00",
+  "finished_at": "2026-12-02T19:46:12.851353+00:00",
+  "duration_seconds": 0.022,
+  "status": "completed",
+  "config": {
+    "rounding_tolerance": 0.01,
+    "period_change_threshold": 0.2,
+    "overtime_multiplier": 1.5,
+    "allowed_statuses": [
+      "Active",
+      "On Leave",
+      "Terminated"
+    ],
+    "allowed_pay_basis": [
+      "hourly",
+      "salary"
+    ],
+    "expected_paid_statuses": [
+      "Active"
+    ]
+  },
+  "inputs": [
+    {
+      "role": "employee_master",
+      "file": "employee_master.csv",
+      "path": "/home/claude/payroll_validator/evaluation/eval_set_v1/inputs/employee_master.csv",
+      "sha256": "525ab8ffee228408a137f3c7b09c2aeaad9f2daa0a76ce538f748a7712fe3308",
+      "rows": 151
+    },
+    {
+      "role": "payroll",
+      "file": "payroll_2026-10-01_to_2026-10-15.csv",
+      "path": "/home/claude/payroll_validator/evaluation/eval_set_v1/inputs/payroll_2026-10-01_to_2026-10-15.csv",
+      "sha256": "ae7688c5288e9d1f95853c6aa6b00fbc3f34ef6215be839668d0c2c862db34a6",
+      "rows": 145
+    },
+    {
+      "role": "payroll",
+      "file": "payroll_2026-10-16_to_2026-10-31.csv",
+      "path": "/home/claude/payroll_validator/evaluation/eval_set_v1/inputs/payroll_2026-10-16_to_2026-10-31.csv",
+      "sha256": "e74977f6a86fd42a80198d8f10a8f7db4b876d717f4c6e0b4aa74c6f734276f6",
+      "rows": 141
+    },
+    {
+      "role": "rule_catalog",
+      "file": "rule_catalog.csv",
+      "path": "/home/claude/payroll_validator/evaluation/eval_set_v1/inputs/rule_catalog.csv",
+      "sha256": "fc86409c135124844d10b3aed28a12cce33dc705ee2bcf066b1d55aea5e76d2a",
+      "rows": 5
+    }
+  ],
+  "checks_run": [
+    "completeness",
+    "uniqueness_and_references",
+    "validity",
+    "consistency",
+    "period_comparison",
+    "rule_applicability",
+    "comprehensiveness",
+    "frequency"
+  ],
+  "finding_counts": {
+    "total": 54,
+    "by_severity": {
+      "review": 22,
+      "error": 32
+    },
+    "by_dimension": {
+      "Effective date applicability": 7,
+      "Frequency": 5,
+      "Consistency": 15,
+      "Comprehensiveness": 7,
+      "Reference integrity": 6,
+      "Completeness": 7,
+      "Accuracy": 7
+    }
+  }
+}

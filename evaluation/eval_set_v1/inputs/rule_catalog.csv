@@ -1,0 +1,6 @@
+rule_id,jurisdiction,category,effective_from,threshold_value,unit,source_reference
+RULE-AVALON-MINWAGE-V1,Avalon,minimum_wage,2025-01-01,15.0,USD/hour,Fictional Avalon wage order (synthetic)
+RULE-AVALON-MINWAGE-V2,Avalon,minimum_wage,2026-11-01,16.0,USD/hour,Fictional Avalon wage order (synthetic)
+RULE-CASCADIA-MINWAGE-V1,Cascadia,minimum_wage,2026-01-01,14.5,USD/hour,Fictional Cascadia notice (synthetic)
+RULE-BRIGHTHOLM-SURCHARGE,Brightholm,payroll_surcharge,,2.5,percent,"Fictional Brightholm circular (synthetic, date TBD)"
+RULE-CASCADIA-REPORTING,Cascadia,reporting,TBD,1.0,count,Fictional Cascadia reporting rule (synthetic)

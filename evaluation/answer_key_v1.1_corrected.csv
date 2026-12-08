@@ -1,0 +1,54 @@
+issue_id,employee_id,period_start,period_end,dimension,rule_id,field,observed_value,expected_condition,expected_classification,scope,description
+X001,EMP1020,,,Completeness,COMPLETE-JURISDICTION,jurisdiction,<blank>,non-blank jurisdiction,rule violation,in_scope,Employee master row has no jurisdiction.
+X002,EMP1096,,,Completeness,COMPLETE-JURISDICTION,jurisdiction,<blank>,non-blank jurisdiction,rule violation,in_scope,Employee master row has no jurisdiction.
+X003,EMP1026,,,Completeness,COMPLETE-MASTERFIELD,employment_status,<blank>,non-blank employment_status,rule violation,in_scope,Employee master row has no employment_status.
+X004,EMP1057,,,Completeness,COMPLETE-MASTERFIELD,pay_basis,<blank>,non-blank pay_basis,rule violation,in_scope,Employee master row has no pay_basis.
+X005,EMP1091,2026-10-01,2026-10-15,Completeness,COMPLETE-PAYVALUE,hourly_rate,<blank>,non-blank hourly_rate for hourly employee,rule violation,in_scope,Hourly row missing hourly_rate.
+X006,EMP1021,2026-10-16,2026-10-31,Completeness,COMPLETE-PAYVALUE,salary_per_period,<blank>,non-blank salary_per_period for salary employee,rule violation,in_scope,Salary row missing salary_per_period.
+X007,EMP1076,2026-10-16,,Completeness,COMPLETE-PERIOD,period_end,<blank>,non-blank period_end,rule violation,in_scope,Payroll row has no period_end.
+X008,EMP1012,2026-10-01,2026-10-15,Reference integrity,UNIQ-DUPROW,"employee_id,period_start,period_end",2 identical rows,exactly 1 row per employee-period,rule violation,in_scope,Exact duplicate payroll row.
+X009,EMP1035,2026-10-16,2026-10-31,Reference integrity,UNIQ-DUPROW,"employee_id,period_start,period_end",2 rows with different amounts,exactly 1 row per employee-period,rule violation,in_scope,Conflicting duplicate payroll row (different gross).
+X010,EMP1017,,,Reference integrity,UNIQ-DUPMASTER,employee_id,2 master rows,exactly 1 master row per employee,rule violation,in_scope,employee_id repeated in master.
+X011,EMP9001,2026-10-01,2026-10-15,Reference integrity,REF-NOMASTER,employee_id,EMP9001,employee_id present in master,rule violation,in_scope,Payroll row with no master record.
+X012,EMP9002,2026-10-01,2026-10-15,Reference integrity,REF-NOMASTER,employee_id,EMP9002,employee_id present in master,rule violation,in_scope,Payroll row with no master record.
+X013,emp1123,2026-10-16,2026-10-31,Reference integrity,REF-NOMASTER,employee_id,emp1123,employee_id present in master,rule violation,in_scope,Payroll employee_id mis-keyed in lower case.
+X014,EMP1123,2026-10-16,2026-10-31,Comprehensiveness,COMPREHENSIVE-MISSINGPERIOD,payroll row,no row in period 2 (row was mis-keyed),one payroll row per Active employee per period,review alert,in_scope,Linked consequence of the mis-keyed ID: the real ID has no period 2 row.
+X015,EMP1105,2026-10-01,2026-10-15,Accuracy,VALID-NONNUMERIC,regular_hours,forty,numeric value,rule violation,in_scope,regular_hours is text.
+X016,EMP1066,2026-10-01,2026-10-15,Accuracy,VALID-NONNUMERIC,gross_pay,"$2,360.91",plain numeric value,rule violation,in_scope,gross_pay has a currency symbol and thousands separator.
+X017,EMP1134,2026-10-01,2026-10-15,Accuracy,VALID-NEGHOURS,overtime_hours,-2,>= 0,rule violation,in_scope,Negative overtime_hours.
+X018,EMP1141,2026-10-01,2026-10-15,Accuracy,VALID-NEGAMOUNT,deductions,-627.39,>= 0,rule violation,in_scope,Negative deductions amount.
+X019,EMP1113,2026-10-16,2026-10-31,Accuracy,VALID-DATEFORMAT,period_start,10/16/2026,YYYY-MM-DD,rule violation,in_scope,period_start not in ISO format.
+X020,EMP1120,,,Accuracy,VALID-ENUM,employment_status,Actve,Active / On Leave / Terminated,rule violation,in_scope,employment_status misspelled.
+X021,EMP1122,2026-10-15,2026-10-01,Accuracy,VALID-DATEORDER,period_end,2026-10-01,period_end on/after period_start,rule violation,in_scope,period_start and period_end swapped.
+X022,EMP1090,2026-10-01,2026-10-15,Effective date applicability,RULE-AVALON-MINWAGE,hourly_rate,14.25,>= 15.00,rule violation,in_scope,Hourly rate below Avalon minimum wage in force.
+X023,EMP1146,2026-10-01,2026-10-15,Effective date applicability,RULE-CASCADIA-MINWAGE,hourly_rate,13.75,>= 14.50,rule violation,in_scope,Hourly rate below Cascadia minimum wage in force.
+X024,EMP1110,2026-10-01,2026-10-15,Consistency,CONSIST-GROSSPAY,gross_pay,2062.85,hours x rate formula,rule violation,in_scope,Gross pay 25.00 above the formula.
+X025,EMP1102,2026-10-16,2026-10-31,Consistency,CONSIST-GROSSPAY,gross_pay,2156.83,hours x rate formula,rule violation,in_scope,Gross pay 12.40 below the formula.
+X026,EMP1088,2026-10-01,2026-10-15,Consistency,CONSIST-GROSSPAY,gross_pay,4516.56,equal to salary_per_period,rule violation,in_scope,Salary gross differs from salary_per_period by 300.00.
+X027,EMP1013,2026-10-01,2026-10-15,Consistency,CONSIST-NETPAY,net_pay,1534.53,gross - deductions,rule violation,in_scope,Net pay 50.00 above gross minus deductions.
+X028,EMP1056,2026-10-16,2026-10-31,Consistency,CONSIST-NETPAY,net_pay,1273.59,gross - deductions,rule violation,in_scope,Net pay 7.77 below gross minus deductions.
+X029,EMP1051,2026-10-16,2026-10-31,Consistency,CONSIST-TERMINATED-PAID,employment_status,"Terminated, paid in period 2",no pay after termination unless a documented final payment,review alert,in_scope,Terminated employee has a period 2 payroll row.
+X030,EMP1077,2026-10-16,2026-10-31,Consistency,CONSIST-TERMINATED-PAID,employment_status,"Terminated, paid in period 2",no pay after termination unless a documented final payment,review alert,in_scope,Terminated employee has a period 2 payroll row.
+X031,EMP1071,2026-10-16,2026-10-31,Consistency,PERIOD-MATERIALCHANGE,gross_pay,up 38%,within 20% of prior period,review alert,in_scope,Gross pay up 38% versus the prior period.
+X032,EMP1029,2026-10-16,2026-10-31,Consistency,PERIOD-MATERIALCHANGE,gross_pay,down 32%,within 20% of prior period,review alert,in_scope,Gross pay down 32% versus the prior period.
+X033,EMP1108,2026-10-16,2026-10-31,Consistency,PERIOD-MATERIALCHANGE,gross_pay,up 60%,within 20% of prior period,review alert,in_scope,Gross pay up 60% versus the prior period.
+X034,EMP1094,2026-10-16,2026-10-31,Consistency,PERIOD-MATERIALCHANGE,gross_pay,down 45%,within 20% of prior period,review alert,in_scope,Gross pay down 45% versus the prior period.
+X035,EMP1086,2026-10-16,2026-11-05,Effective date applicability,RULE-AVALON-MINWAGE,hourly_rate,15.50,period crosses 2026-11-01 when minimum becomes 16.00,review alert,in_scope,Pay period crosses a rule effective date; rate valid only before it.
+X036,,,,Effective date applicability,RULE-BRIGHTHOLM-SURCHARGE,effective_from,<blank>,valid effective_from date,review alert,in_scope,Rule catalog row has a blank effective date.
+X037,,,,Effective date applicability,RULE-CASCADIA-REPORTING,effective_from,TBD,valid effective_from date,review alert,in_scope,Rule catalog row has an invalid effective date.
+X038,EMP1011,2026-10-16,2026-10-31,Comprehensiveness,COMPREHENSIVE-MISSINGPERIOD,payroll row,no row in period 2,one payroll row per Active employee per period,review alert,in_scope,Active employee has a period 1 row but no period 2 row.
+X039,EMP1048,2026-10-16,2026-10-31,Comprehensiveness,COMPREHENSIVE-MISSINGPERIOD,payroll row,no row in period 2,one payroll row per Active employee per period,review alert,in_scope,Active employee has a period 1 row but no period 2 row.
+X040,EMP1116,2026-10-16,2026-10-31,Comprehensiveness,COMPREHENSIVE-MISSINGPERIOD,payroll row,no row in period 2,one payroll row per Active employee per period,review alert,in_scope,Active employee has a period 1 row but no period 2 row.
+X041,EMP1004,2026-10-18,2026-10-31,Frequency,FREQ-GAP,period_start,2026-10-18,2026-10-16 (day after prior period end),review alert,in_scope,Days between periods are not covered.
+X042,EMP1139,2026-10-19,2026-10-31,Frequency,FREQ-GAP,period_start,2026-10-19,2026-10-16 (day after prior period end),review alert,in_scope,Days between periods are not covered.
+X043,EMP1022,2026-10-13,2026-10-31,Frequency,FREQ-OVERLAP,period_start,2026-10-13,2026-10-16 (day after prior period end),rule violation,in_scope,Period starts before the prior one ended.
+X044,EMP1081,2026-10-14,2026-10-31,Frequency,FREQ-OVERLAP,period_start,2026-10-14,2026-10-16 (day after prior period end),rule violation,in_scope,Period starts before the prior one ended.
+X045,EMP1121,2026-10-15,2026-10-31,Frequency,FREQ-OVERLAP,period_start,2026-10-15,2026-10-16 (day after prior period end),rule violation,in_scope,Period starts before the prior one ended.
+X046,EMP1070,2026-10-01,2026-10-15,Accuracy,OUT-OF-SCOPE-IMPLAUSIBLE-HOURS,regular_hours,410,plausible hours for a 15-day period,rule violation,out_of_scope,"Implausibly high hours, internally consistent in both periods (no hours-plausibility check)."
+X047,EMP1124,2026-10-01,2026-10-15,Consistency,OUT-OF-SCOPE-DEDUCTION-RATE,deductions,2668.46,deductions near the standard 22% / 25% rate,rule violation,out_of_scope,Deductions are 80% of gross; net is consistent with them (no deduction-rate check).
+X048,EMP1075,2026-10-01,2026-10-15,Accuracy,OUT-OF-SCOPE-SALARY-OUTLIER,salary_per_period,22000.00,salary in line with peers,rule violation,out_of_scope,"Salary about 5x peers, unchanged between periods."
+X049,EMP1046,2026-10-01,2026-10-15,Consistency,OUT-OF-SCOPE-CONFLICTING-PAY-BASIS,salary_per_period,3100.00 on an hourly row,only the fields for the employee's pay basis,rule violation,out_of_scope,Hourly employee row also carries a salary amount (no pay-basis conflict check).
+X050,EMP1150,2026-10-01,2026-10-15,Reference integrity,OUT-OF-SCOPE-LIKELY-DUPLICATE-PERSON,employee_id,same attributes and pay as EMP1030,one record per person,rule violation,out_of_scope,Same person under two IDs (identical jurisdiction and pay); no cross-ID matching.
+P001,EMP1090,2026-10-16,2026-10-31,Effective date applicability,RULE-AVALON-MINWAGE,hourly_rate,14.25,>= 15.00,rule violation,in_scope,Below-minimum rate is present in BOTH periods; the v1 key listed only period 1.
+P002,EMP1146,2026-10-16,2026-10-31,Effective date applicability,RULE-CASCADIA-MINWAGE,hourly_rate,13.75,>= 14.50,rule violation,in_scope,Below-minimum rate is present in BOTH periods; the v1 key listed only period 1.
+P003,EMP1086,2026-10-16,2026-11-05,Consistency,PERIOD-MATERIALCHANGE,gross_pay,down 56%,within 20% of prior period,review alert,in_scope,"Side effect of how the crossing-date case was generated: its rate (15.50) is far below the prior period rate (33.83), so gross really does fall 56%. Not labelled in the v1 key."

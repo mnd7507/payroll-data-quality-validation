@@ -1,0 +1,4 @@
+issue_id,employee_id,period_start,period_end,dimension,rule_id,field,observed_value,expected_condition,expected_classification,scope,description
+P001,EMP1090,2026-10-16,2026-10-31,Effective date applicability,RULE-AVALON-MINWAGE,hourly_rate,14.25,>= 15.00,rule violation,in_scope,Below-minimum rate is present in BOTH periods; the v1 key listed only period 1.
+P002,EMP1146,2026-10-16,2026-10-31,Effective date applicability,RULE-CASCADIA-MINWAGE,hourly_rate,13.75,>= 14.50,rule violation,in_scope,Below-minimum rate is present in BOTH periods; the v1 key listed only period 1.
+P003,EMP1086,2026-10-16,2026-11-05,Consistency,PERIOD-MATERIALCHANGE,gross_pay,down 56%,within 20% of prior period,review alert,in_scope,Side effect of how the crossing-date case was generated: its rate (15.50) is far below the prior period rate (33.83), so gross really does fall 56%. Not labelled in the v1 key.
