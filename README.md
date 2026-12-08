@@ -133,10 +133,11 @@ flagged), `overtime_multiplier` (1.5).
     runs/                    one folder per run
 
 
-## Known limitation: blank employee ID in a payroll row
-The engine does not raise a finding for a payroll row whose employee_id is blank (a blank ID in the employee master is
-caught). Found after the Objective 4 evaluation; documented in evaluation/EVALUATION_REPORT.md. Not fixed because the
-rules are frozen for the evaluation.
+## Blank employee ID in a payroll row
+Engine v0.1.0 did not raise a finding for a payroll row whose employee_id is blank (found after the Objective 4
+evaluation; documented in evaluation/EVALUATION_REPORT.md, which describes v0.1.0). Engine v0.1.1 reports it as
+`COMPLETE-PAYROLLID`. That check is verified by unit tests (`tests/test_v011_fixes.py`) only, because the evaluation
+set has no such row. See `CHANGES_v0.1.1.md` and `evaluation/ADDENDUM_v0.1.1.md`.
 
 ## Dashboard totals
 The Overview tab shows records checked (all rows in the input files), records with issues (distinct source rows cited

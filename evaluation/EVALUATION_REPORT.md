@@ -74,6 +74,8 @@ are reported only as duplicates, not as missing IDs. The brief lists missing emp
 this is a real gap. It is recorded as a limitation and not fixed, because the rules are frozen; fixing it means a
 new engine version (0.1.1), a new freeze and a separate re-run.
 
+*Update, December 2026: this was done. Engine v0.1.1 adds the check; see ADDENDUM_v0.1.1.md. The text of this report describes the official v0.1.0 evaluation and is otherwise unchanged.*
+
 **False positives (10).**
 
 | Cause | Count | What happened | Reading |
@@ -104,11 +106,11 @@ precision 72.7%, recall on faults inside the documented checks still 100%.
 
 ## 5. Suggested improvements (not applied, because the rules are frozen)
 
-1. Compare amounts in whole cents (or Decimal) so a difference of exactly the tolerance is accepted.
+1. (Done in v0.1.1) Compare amounts in whole cents (or Decimal) so a difference of exactly the tolerance is accepted.
 2. Add a hire date to the employee master so new hires are not reported as missing a period.
 3. Add checks the evaluation showed are missing: hours plausibility, deduction rate, conflicting pay fields,
    salary outliers, and likely duplicate people.
-4. Flag payroll rows with a blank employee ID (completeness check on the payroll files, not only the master).
+4. (Done in v0.1.1) Flag payroll rows with a blank employee ID (completeness check on the payroll files, not only the master).
 5. Decide with the sponsor whether alerts on valid-but-unusual changes are acceptable noise.
 
 ## 6. Reproduce
